@@ -2,7 +2,6 @@ package net.chaolux.createcardboardthings;
 
 import com.mojang.logging.LogUtils;
 import net.chaolux.createcardboardthings.registry.data.ModDataComponents;
-import net.chaolux.createcardboardthings.registry.entity.ModEntities;
 import net.chaolux.createcardboardthings.registry.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
@@ -27,7 +26,6 @@ public class CreateCardboardThings {
     public CreateCardboardThings(IEventBus modEventBus, ModContainer modContainer) {
         ModDataComponents.COMPONENT.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
-        ModEntities.ENTITIES.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
@@ -44,20 +42,6 @@ public class CreateCardboardThings {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.CARDBOARD_ELYTRA.get());
-            event.accept(ModItems.CARDBOARD_PICKAXE.get());
-            event.accept(ModItems.CARDBOARD_SHEARS.get());
-            event.accept(ModItems.CARDBOARD_SADDLE.get());
-        }
-
-        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(ModItems.CARDBOARD_ARROW.get());
-            event.accept(ModItems.CARDBOARD_TOTEM.get());
-            event.accept(ModItems.CARDBOARD_BALL.get());
-            event.accept(ModItems.CARDBOARD_ROCKET.get());
-        }
-
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.CARDBOARD_INGOT.get());
         }
     }
 

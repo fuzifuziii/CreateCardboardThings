@@ -1,9 +1,6 @@
 package net.chaolux.createcardboardthings.registry.client.render;
 
-import net.chaolux.createcardboardthings.client.render.CardboardArrowRenderer;
-import net.chaolux.createcardboardthings.client.render.CardboardBallRenderer;
 import net.chaolux.createcardboardthings.client.render.CardboardElytraLayer;
-import net.chaolux.createcardboardthings.registry.entity.ModEntities;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -19,12 +16,6 @@ import static net.chaolux.createcardboardthings.CreateCardboardThings.MODID;
 
 @EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD, value = net.neoforged.api.distmarker.Dist.CLIENT)
 public class ModEntityRenders {
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.CARDBOARD_ARROW.get(), CardboardArrowRenderer::new);
-        event.registerEntityRenderer(ModEntities.CARDBOARD_BALL.get(), CardboardBallRenderer::new);
-    }
-
     @SubscribeEvent
     public static void onAddLayer(EntityRenderersEvent.AddLayers event) {
         for(PlayerSkin.Model skin:event.getSkins()) {
